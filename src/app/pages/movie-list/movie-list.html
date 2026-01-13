@@ -1,0 +1,86 @@
+<div class="px-6 py-8 bg-black min-h-screen">
+  <!-- HEADER -->
+  <h1 class="text-4xl font-bold text-white mb-8">🎬 Movie Zone</h1>
+
+  <!-- FILTERS -->
+  <div class="flex flex-wrap gap-3 mb-10">
+    <button
+      class="px-5 py-2 rounded-full bg-gray-800 text-white hover:bg-red-600 transition"
+      (click)="filter(28)"
+    >
+      Action
+    </button>
+
+    <button
+      class="px-5 py-2 rounded-full bg-gray-800 text-white hover:bg-green-600 transition"
+      (click)="filter(35)"
+    >
+      Comedy
+    </button>
+
+    <button
+      class="px-5 py-2 rounded-full bg-gray-800 text-white hover:bg-red-800 transition"
+      (click)="filter(27)"
+    >
+      Horror
+    </button>
+
+    <button
+      class="px-5 py-2 rounded-full bg-gray-800 text-white hover:bg-teal-600 transition"
+      (click)="loadAll()"
+    >
+      All
+    </button>
+  </div>
+
+  <!-- LOADER -->
+  @if (loading()) {
+  <div class="flex justify-center items-center h-[60vh]">
+    <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-red-600"></div>
+  </div>
+  } @else if (error()) {
+  <div class="flex flex-col items-center justify-center h-[60vh] text-center">
+    <p class="text-red-500 text-lg mb-4">
+      {{ error() }}
+    </p>
+    <button class="px-6 py-2 bg-red-600 text-white rounded hover:bg-red-700" (click)="loadAll()">
+      Retry
+    </button>
+  </div>
+  }
+
+  <!-- MOVIE GRID -->
+  @else {
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+    @for (movie of movieService.movies(); track movie.id) {
+    <div
+      class="group cursor-pointer rounded-xl overflow-hidden bg-gray-900 shadow-lg hover:scale-105 transition duration-300"
+      (click)="open(movie.id)"
+    >
+      <!-- POSTER -->
+      <div class="relative">
+        <img
+          class="w-full h-80 object-cover"
+          [src]="'https://image.tmdb.org/t/p/w300' + movie.poster_path"
+          alt="Movie poster"
+        />
+
+        <!-- RATING BADGE -->
+        <div class="absolute top-2 right-2 bg-black/80 text-yellow-400 text-sm px-2 py-1 rounded">
+          ⭐ {{ movie.vote_average | number : '1.1-1' }}
+        </div>
+      </div>
+
+      <!-- TITLE -->
+      <div class="p-3">
+        <h2
+          class="text-white text-sm font-semibold leading-tight group-hover:text-red-500 transition"
+        >
+          {{ movie.title }}
+        </h2>
+      </div>
+    </div>
+    }
+  </div>
+  }
+</div>
